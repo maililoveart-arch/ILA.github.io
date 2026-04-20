@@ -1,0 +1,349 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Cormorant+Garamond:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .page {
+    background: #F5F2EC;
+    color: #1C1C1A;
+    font-family: 'EB Garamond', Georgia, serif;
+    min-height: 100vh;
+    padding: 80px 0 120px;
+  }
+
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .masthead {
+    margin-bottom: 72px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #1C1C1A;
+  }
+
+  .title-main {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+    color: #1C1C1A;
+    margin-bottom: 6px;
+  }
+
+  .title-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #5A5A52;
+    margin-bottom: 28px;
+  }
+
+  .positioning {
+    font-family: 'EB Garamond', serif;
+    font-size: 15px;
+    font-style: italic;
+    color: #5A5A52;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  .rule {
+    width: 32px;
+    height: 1px;
+    background: #1C1C1A;
+    margin: 56px 0 24px;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #8A8A7E;
+    margin-bottom: 20px;
+  }
+
+  .body-text {
+    font-size: 18px;
+    line-height: 1.75;
+    color: #2A2A26;
+    font-weight: 400;
+  }
+
+  .why-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .why-list li {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #2A2A26;
+    padding: 10px 0;
+    border-bottom: 0.5px solid #D0CCC2;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .why-list li::before {
+    content: '—';
+    color: #8A8A7E;
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-size: 15px;
+  }
+
+  .why-list li:last-child {
+    border-bottom: none;
+  }
+
+  .format-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .format-item {
+    padding: 14px 0;
+    border-bottom: 0.5px solid #D0CCC2;
+    font-size: 16px;
+    color: #2A2A26;
+    line-height: 1.5;
+  }
+
+  .format-item:nth-child(odd) {
+    padding-right: 24px;
+    border-right: 0.5px solid #D0CCC2;
+  }
+
+  .format-item:nth-child(even) {
+    padding-left: 24px;
+  }
+
+  .who-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .who-list li {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #2A2A26;
+    padding: 8px 0;
+    padding-left: 18px;
+    position: relative;
+  }
+
+  .who-list li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: #8A8A7E;
+    font-size: 20px;
+    top: 7px;
+  }
+
+  .themes-list {
+    list-style: none;
+    padding: 0;
+    counter-reset: themes;
+  }
+
+  .themes-list li {
+    counter-increment: themes;
+    font-size: 17px;
+    line-height: 1.7;
+    color: #2A2A26;
+    padding: 14px 0;
+    border-bottom: 0.5px solid #D0CCC2;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+  }
+
+  .themes-list li:last-child {
+    border-bottom: none;
+  }
+
+  .themes-list li::before {
+    content: counter(themes, decimal-leading-zero);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 300;
+    color: #8A8A7E;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+
+  .participation-block {
+    margin-top: 20px;
+  }
+
+  .participation-block p {
+    font-size: 17px;
+    line-height: 1.75;
+    color: #2A2A26;
+    margin-bottom: 12px;
+  }
+
+  .email-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    color: #1C1C1A;
+    text-decoration: none;
+    border-bottom: 1px solid #1C1C1A;
+    padding-bottom: 1px;
+    display: inline-block;
+  }
+
+  .email-placeholder {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    color: #8A8A7E;
+    border-bottom: 1px solid #D0CCC2;
+    padding-bottom: 1px;
+    display: inline-block;
+    font-style: normal;
+  }
+
+  .insights-section {
+    display: none;
+  }
+
+  .footer-rule {
+    width: 100%;
+    height: 1px;
+    background: #1C1C1A;
+    margin: 80px 0 32px;
+  }
+
+  .footer-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #8A8A7E;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  @media (max-width: 520px) {
+    .title-main { font-size: 32px; }
+    .format-grid { grid-template-columns: 1fr; }
+    .format-item:nth-child(odd) { border-right: none; padding-right: 0; }
+    .format-item:nth-child(even) { padding-left: 0; }
+  }
+</style>
+
+<div class="page">
+  <div class="container">
+
+    <div class="masthead">
+      <div class="title-sub">Forum</div>
+      <h1 class="title-main">India at Work<br>Dialogues</h1>
+      <p class="positioning">A closed-door forum examining how Indians<br>actually learn, work, and aspire—and what must change.</p>
+    </div>
+
+    <div>
+      <div class="section-label">What This Is</div>
+      <p class="body-text">India at Work – Dialogues is a closed-door forum that brings together practitioners, youth, and thinkers to examine how Indians actually learn, work, and aspire—and what must change.</p>
+    </div>
+
+    <div class="rule"></div>
+
+    <div>
+      <div class="section-label">Why This Exists</div>
+      <ul class="why-list">
+        <li>Many conversations on jobs and skills are either too abstract or too programmatic</li>
+        <li>There is limited space for honest, cross-perspective dialogue</li>
+        <li>This forum is designed to surface lived realities and tensions, not just solutions</li>
+      </ul>
+    </div>
+
+    <div class="rule"></div>
+
+    <div>
+      <div class="section-label">Format</div>
+      <div class="format-grid">
+        <div class="format-item">12–15 participants</div>
+        <div class="format-item">Invite-only</div>
+        <div class="format-item">No presentations</div>
+        <div class="format-item">No spectators</div>
+        <div class="format-item">Grounded in real experiences</div>
+        <div class="format-item">Closed-door</div>
+      </ul>
+    </div>
+
+    <div class="rule"></div>
+
+    <div>
+      <div class="section-label">Who Is In The Room</div>
+      <ul class="who-list">
+        <li>Young people navigating work and education</li>
+        <li>Trainers and educators</li>
+        <li>Employers and hiring managers</li>
+        <li>Researchers and observers</li>
+      </ul>
+    </div>
+
+    <div class="rule"></div>
+
+    <div>
+      <div class="section-label">Themes Explored</div>
+      <ol class="themes-list">
+        <li>Why do young people reject the jobs available to them?</li>
+        <li>What do young people actually want from work?</li>
+        <li>Are we overvaluing soft skills and undervaluing real capability?</li>
+        <li>Who is responsible for employability?</li>
+        <li>Is the "dream job" idea harming young people?</li>
+        <li>What will entry-level work look like in the age of AI?</li>
+      </ol>
+    </div>
+
+    <div class="rule"></div>
+
+    <div>
+      <div class="section-label">Participation</div>
+      <div class="participation-block">
+        <p>Participation is by invitation.</p>
+        <p>If you are interested in being part of future conversations, you may write to:</p>
+        <span class="email-placeholder">[email address]</span>
+      </div>
+    </div>
+
+    <div class="insights-section">
+      <div class="rule"></div>
+      <div>
+        <div class="section-label">From Recent Conversations</div>
+        <ul class="why-list">
+          <li>Insight one from recent sessions</li>
+          <li>Insight two from recent sessions</li>
+          <li>Insight three from recent sessions</li>
+          <li>Insight four from recent sessions</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-rule"></div>
+    <div class="footer-text">
+      <span>India at Work – Dialogues</span>
+      <span>Invite Only</span>
+    </div>
+
+  </div>
+</div>
